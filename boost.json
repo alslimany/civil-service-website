@@ -1,0 +1,25 @@
+{
+    "agents": [
+        "codex",
+        "copilot"
+    ],
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch_mcp": false,
+    "packages": [
+        "spatie/laravel-medialibrary",
+        "spatie/guidelines-skills"
+    ],
+    "sail": true,
+    "skills": [
+        "fortify-development",
+        "laravel-best-practices",
+        "inertia-react-development",
+        "tailwindcss-development",
+        "medialibrary-development",
+        "spatie-javascript",
+        "spatie-laravel-php",
+        "spatie-security",
+        "spatie-version-control"
+    ]
+}

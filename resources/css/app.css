@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --brand-900: #173327;
+        --brand-800: #214936;
+        --brand-700: #2d5c44;
+        --brand-600: #477257;
+        --accent-500: #b48b42;
+        --accent-400: #d5b575;
+        --sand-100: #f7f2e7;
+        --sand-200: #efe6d4;
+        --ink-900: #15201a;
+        --ink-700: #395046;
+        --border-soft: rgba(23, 51, 39, 0.12);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-stone-50 text-slate-900 antialiased;
+        font-family: 'Public Sans', sans-serif;
+        background-image:
+            radial-gradient(circle at top left, rgba(180, 139, 66, 0.08), transparent 28%),
+            radial-gradient(circle at bottom right, rgba(33, 73, 54, 0.1), transparent 22%);
+    }
+
+    [dir='rtl'] body,
+    [dir='rtl'] {
+        font-family: 'Cairo', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply tracking-tight text-slate-950;
+    }
+
+    a {
+        @apply transition;
+    }
+}
+
+@layer components {
+    .shell {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .surface {
+        @apply rounded-3xl border border-[color:var(--border-soft)] bg-white/90 shadow-[0_24px_80px_-40px_rgba(21,32,26,0.45)] backdrop-blur;
+    }
+
+    .surface-soft {
+        @apply rounded-3xl border border-white/60 bg-white/70 shadow-[0_18px_50px_-32px_rgba(21,32,26,0.35)] backdrop-blur;
+    }
+
+    .section-space {
+        @apply py-14 sm:py-16 lg:py-20;
+    }
+
+    .hero-grid {
+        @apply grid gap-8 lg:grid-cols-[1.2fr_0.8fr];
+    }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-700;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-full bg-[color:var(--brand-800)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/15 hover:bg-[color:var(--brand-700)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent-500)] focus:ring-offset-2;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-full border border-[color:var(--brand-800)] bg-white px-5 py-3 text-sm font-semibold text-[color:var(--brand-800)] hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-[color:var(--accent-500)] focus:ring-offset-2;
+    }
+
+    .input {
+        @apply mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-200;
+    }
+
+    .label {
+        @apply text-sm font-semibold text-slate-700;
+    }
+
+    .admin-shell {
+        @apply min-h-screen bg-slate-950 text-slate-100;
+        background-image:
+            radial-gradient(circle at top left, rgba(71, 114, 87, 0.25), transparent 24%),
+            radial-gradient(circle at bottom right, rgba(180, 139, 66, 0.24), transparent 24%);
+    }
+}
