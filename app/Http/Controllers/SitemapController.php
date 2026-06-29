@@ -16,6 +16,7 @@ class SitemapController extends Controller
             $urls[] = route('about', ['locale' => $locale]);
             $urls[] = route('laws.index', ['locale' => $locale]);
             $urls[] = route('services.index', ['locale' => $locale]);
+            $urls[] = route('apps.index', ['locale' => $locale]);
             $urls[] = route('contact.create', ['locale' => $locale]);
             $urls[] = route('posts.index', ['locale' => $locale]);
             $urls[] = route('gallery.index', ['locale' => $locale]);

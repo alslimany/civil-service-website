@@ -8,6 +8,7 @@ const navItems = [
     { key: 'about', label: { ar: 'عن الوزارة', en: 'About' }, route: 'about' },
     { key: 'laws', label: { ar: 'اللوائح والقوانين', en: 'Laws' }, route: 'laws.index' },
     { key: 'services', label: { ar: 'الخدمات', en: 'Services' }, route: 'services.index' },
+    { key: 'apps', label: { ar: 'التطبيقات', en: 'Apps' }, route: 'apps.index' },
     { key: 'posts', label: { ar: 'الأخبار', en: 'Posts' }, route: 'posts.index' },
     { key: 'gallery', label: { ar: 'المعرض', en: 'Gallery' }, route: 'gallery.index' },
     { key: 'magazines', label: { ar: 'المجلة الإلكترونية', en: 'E-Magazine' }, route: 'magazines.index' },
@@ -87,31 +88,23 @@ export default function PublicLayout({ children, seo = {}, transparentHeader = f
 
             <div className="min-h-screen" dir={app.direction}>
                 <header
-                    className={`${
-                        transparentHeader
-                            ? 'fixed inset-x-0 top-0 z-50 bg-black/15 backdrop-blur-md'
-                            : 'fixed inset-x-0 top-0 z-50 overflow-hidden bg-[color:var(--brand-900)] shadow-lg shadow-black/10'
-                    } text-white`}
+                    className={`fixed inset-x-0 top-0 z-50 border-b border-[color:var(--border-soft)] bg-white/95 text-slate-900 shadow-sm backdrop-blur ${
+                        transparentHeader ? 'bg-white/90' : ''
+                    }`}
                 >
-                    {!transparentHeader ? (
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,181,117,0.2),transparent_26%),linear-gradient(135deg,rgba(23,51,39,1),rgba(33,73,54,0.96))]" />
-                    ) : null}
-                    <div className="shell relative py-5">
+                    <div className="shell relative py-4 sm:py-5">
                         <div className="flex flex-wrap items-center justify-between gap-4">
-                            <Link href={route('home', { locale })} className="flex items-center gap-4">
+                            <Link href={route('home', { locale })} className="flex items-center">
                                 <img
-                                    src="/brand/logo.png"
-                                    alt="Ministry logo"
-                                    className={`h-14 w-14 rounded-full p-1 ${transparentHeader ? 'bg-black/20 backdrop-blur' : 'bg-white/10'}`}
+                                    src="/img/logo.svg"
+                                    alt={app.name[locale]}
+                                    className="h-12 w-auto sm:h-14"
                                 />
-                                <div>
-                                    <p className="text-lg font-bold">{app.name[locale]}</p>
-                                </div>
                             </Link>
                             <div className="hidden items-center gap-3 lg:flex">
-                                <LanguageSwitcher />
+                                <LanguageSwitcher variant="light" />
                                 {auth.user ? (
-                                    <Link href={route('admin.dashboard')} className="btn-secondary border-white/20 bg-white/10 text-white hover:bg-white/15">
+                                    <Link href={route('admin.dashboard')} className="btn-secondary">
                                         {locale === 'ar' ? 'لوحة التحكم' : 'Admin'}
                                     </Link>
                                 ) : (
@@ -120,24 +113,24 @@ export default function PublicLayout({ children, seo = {}, transparentHeader = f
                             </div>
                             <button
                                 type="button"
-                                className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold lg:hidden"
+                                className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 lg:hidden"
                                 onClick={() => setOpen((value) => !value)}
                             >
                                 {locale === 'ar' ? 'القائمة' : 'Menu'}
                             </button>
                         </div>
-                        <nav className={`${open ? 'mt-5 flex' : 'hidden'} flex-col gap-3 lg:mt-6 lg:flex lg:flex-row lg:flex-wrap lg:gap-2`}>
+                        <nav className={`${open ? 'mt-5 flex' : 'hidden'} flex-col gap-3 lg:mt-5 lg:flex lg:flex-row lg:flex-wrap lg:gap-2`}>
                             {navItems.map((item) => (
                                 <Link
                                     key={item.key}
                                     href={route(item.route, { locale })}
-                                    className="rounded-full px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+                                    className="rounded-full px-4 py-2 text-sm font-medium text-slate-700 hover:bg-[color:var(--sand-100)] hover:text-[color:var(--brand-800)]"
                                 >
                                     {item.label[locale]}
                                 </Link>
                             ))}
                             <div className="lg:hidden">
-                                <LanguageSwitcher />
+                                <LanguageSwitcher variant="light" />
                             </div>
                         </nav>
                     </div>

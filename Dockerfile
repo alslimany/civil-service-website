@@ -1,3 +1,10 @@
+FROM composer:2 AS vendor
+
+WORKDIR /app
+
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --prefer-dist --no-interaction --no-scripts --ignore-platform-req=ext-exif
+
 FROM node:20-alpine AS assets
 
 WORKDIR /app
@@ -6,6 +13,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
+COPY --from=vendor /app/vendor/tightenco/ziggy /app/vendor/tightenco/ziggy
 RUN npm run build
 
 FROM php:8.3-fpm-bookworm AS app

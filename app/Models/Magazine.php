@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\LogsModelActivity;
 use App\Support\InteractsWithTranslations;
+use App\Support\PublicAssetUrl;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -55,11 +56,15 @@ class Magazine extends Model implements HasMedia
 
     protected function coverImageUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->getFirstMediaUrl('cover') ?: data_get($this->meta, 'cover_image_url'));
+        return Attribute::get(fn () => PublicAssetUrl::normalize(
+            $this->getFirstMediaUrl('cover') ?: data_get($this->meta, 'cover_image_url')
+        ));
     }
 
     protected function pdfUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->getFirstMediaUrl('document') ?: data_get($this->meta, 'pdf_url'));
+        return Attribute::get(fn () => PublicAssetUrl::normalize(
+            $this->getFirstMediaUrl('document') ?: data_get($this->meta, 'pdf_url')
+        ));
     }
 }

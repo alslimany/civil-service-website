@@ -19,6 +19,7 @@ const menu = (locale, can) => {
         items.push({ label: tr(locale, 'المعرض', 'Gallery'), route: 'admin.gallery.index' });
         items.push({ label: tr(locale, 'المجلات', 'Magazines'), route: 'admin.magazines.index' });
         items.push({ label: tr(locale, 'الخدمات', 'Services'), route: 'admin.services.index' });
+        items.push({ label: tr(locale, 'التطبيقات', 'Apps'), route: 'admin.apps.index' });
         items.push({ label: tr(locale, 'صفحة من نحن', 'About Page'), route: 'admin.pages.edit', params: { page: 'about' } });
         items.push({ label: tr(locale, 'إعدادات التواصل', 'Contact Settings'), route: 'admin.contact.edit' });
     }
@@ -57,7 +58,7 @@ export default function AdminLayout({ children, title }) {
             <div className="mx-auto grid min-h-screen max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[280px_1fr]">
                 <aside className="surface-soft h-fit p-6 text-slate-900">
                     <Link href={route('home', { locale: app.locale })} className="flex items-center gap-3">
-                        <img src="/brand/logo.png" alt="Logo" className="h-12 w-12 rounded-full bg-emerald-950/5 p-1" />
+                        <img src="/img/icon.svg" alt="Logo" className="h-12 w-12" />
                         <div>
                             <p className="text-xs uppercase tracking-[0.28em] text-slate-500">{tr(locale, 'الإدارة', 'Admin')}</p>
                             <p className="text-lg font-bold">{app.name[locale]}</p>

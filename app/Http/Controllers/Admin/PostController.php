@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\UpsertPostRequest;
 use App\Models\Post;
 use App\Support\Permissions;
+use App\Support\PublicAssetUrl;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -108,7 +109,7 @@ class PostController extends Controller
         $path = $request->file('image')->store('editor/posts', 'public');
 
         return response()->json([
-            'url' => asset('storage/'.$path),
+            'url' => PublicAssetUrl::forStoragePath($path),
         ]);
     }
 

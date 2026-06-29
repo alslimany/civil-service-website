@@ -7,9 +7,9 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\LawController as AdminLawController;
 use App\Http\Controllers\Admin\MagazineController as AdminMagazineController;
+use App\Http\Controllers\Admin\MobileAppController as AdminMobileAppController;
 use App\Http\Controllers\Admin\PageContentController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
-use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\TwoFactorSetupController;
 use App\Http\Controllers\ProfileController;
@@ -19,6 +19,7 @@ use App\Http\Controllers\Public\GalleryController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\LawController;
 use App\Http\Controllers\Public\MagazineController;
+use App\Http\Controllers\Public\MobileAppController;
 use App\Http\Controllers\Public\PostController;
 use App\Http\Controllers\Public\ServiceController;
 use App\Http\Controllers\SitemapController;
@@ -26,6 +27,7 @@ use App\Support\Permissions;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/ar');
+Route::redirect('/apps', '/ar/apps');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
@@ -36,6 +38,7 @@ Route::prefix('{locale}')
         Route::get('/about', AboutController::class)->name('about');
         Route::get('/laws', [LawController::class, 'index'])->name('laws.index');
         Route::get('/services', ServiceController::class)->name('services.index');
+        Route::get('/apps', MobileAppController::class)->name('apps.index');
         Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
         Route::post('/contact', [ContactController::class, 'store'])
             ->middleware('throttle:3,1')
@@ -87,6 +90,7 @@ Route::prefix('admin')
             Route::resource('gallery', AdminGalleryController::class)->except('show')->parameters(['gallery' => 'galleryItem'])->names('admin.gallery');
             Route::resource('magazines', AdminMagazineController::class)->except('show')->names('admin.magazines');
             Route::resource('services', AdminServiceController::class)->except('show')->names('admin.services');
+            Route::resource('apps', AdminMobileAppController::class)->except('show')->parameters(['apps' => 'mobileApp'])->names('admin.apps');
             Route::get('/pages/{page}', [PageContentController::class, 'edit'])->name('admin.pages.edit');
             Route::put('/pages/{page}', [PageContentController::class, 'update'])->name('admin.pages.update');
             Route::get('/settings/contact', [AdminContactSettingController::class, 'edit'])->name('admin.contact.edit');
